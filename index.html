@@ -6,235 +6,1041 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Xiaoming Zhang | Academic Homepage</title>
+    <title>Tieshi Liao | Nanjing University</title>
+
+    <meta name="author" content="Tieshi Liao">
+
+    <meta name="description"
+          content="Academic homepage of Tieshi Liao (廖铁石),
+          an undergraduate student at the School of Artificial
+          Intelligence, Nanjing University. Research interests
+          include LLM post-training and continual learning.">
+
+    <meta name="keywords"
+          content="Tieshi Liao, 廖铁石, Nanjing University,
+          Artificial Intelligence, Large Language Models,
+          Post-Training, Continual Learning">
+
+    <meta name="theme-color" content="#ffffff">
 
     <style>
+
+        /* ==================================================
+           Global Settings
+           ================================================== */
+
+        :root {
+            --primary: #642066;
+            --primary-hover: #8c318e;
+            --primary-light: #f7f2f8;
+
+            --text: #252730;
+            --text-secondary: #515866;
+            --text-muted: #697180;
+
+            --border: #e5e7eb;
+            --background: #ffffff;
+
+            --max-width: 900px;
+        }
+
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont,
-                         "Segoe UI", Arial, sans-serif;
-            background: #ffffff;
-            color: #30343b;
-            line-height: 1.8;
             margin: 0;
-        }
+            padding: 0;
 
-        .container {
-            max-width: 860px;
-            margin: 65px auto;
-            padding: 0 28px;
-        }
+            background-color: var(--background);
+            color: var(--text);
 
-        header {
-            padding-bottom: 30px;
-            border-bottom: 1px solid #e2e8f0;
-        }
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                "PingFang SC",
+                "Microsoft YaHei",
+                sans-serif;
 
-        h1 {
-            font-size: 36px;
-            color: #15385c;
-            margin: 0 0 12px;
-            line-height: 1.3;
-        }
-
-        .chinese-name {
-            font-size: 23px;
-            font-weight: normal;
-            color: #64748b;
-        }
-
-        .position {
-            color: #475569;
             font-size: 17px;
-            margin: 5px 0;
+            line-height: 1.85;
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #ead8ec;
+            color: #252730;
         }
 
         a {
-            color: #1769aa;
+            color: var(--primary);
             text-decoration: none;
-            overflow-wrap: anywhere;
+            transition: color 0.2s ease;
         }
 
         a:hover {
+            color: var(--primary-hover);
             text-decoration: underline;
         }
 
-        .contact {
-            margin-top: 18px;
+        a:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
         }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 36px;
+        }
+
+        /* ==================================================
+           Navigation Bar
+           ================================================== */
+
+        .navbar {
+            border-bottom: 1px solid var(--border);
+            background-color: #ffffff;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            min-height: 72px;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 650;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        .nav-brand:hover {
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ==================================================
+           Personal Information
+           ================================================== */
+
+        .profile {
+            padding: 68px 0 46px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-name {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 16px;
+
+            margin: 0 0 20px;
+            line-height: 1.25;
+        }
+
+        .english-name {
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 48px;
+            font-weight: 600;
+            letter-spacing: -1.6px;
+            color: #26212b;
+        }
+
+        .chinese-name {
+            font-family:
+                "Songti SC",
+                "STSong",
+                "SimSun",
+                serif;
+
+            font-size: 27px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+        }
+
+        .position {
+            margin-bottom: 6px;
+            font-size: 19px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .affiliation {
+            margin: 0;
+            font-size: 17px;
+            line-height: 1.75;
+        }
+
+        .affiliation a {
+            color: var(--primary);
+        }
+
+        /* ==================================================
+           Contact Information
+           ================================================== */
+
+        .contact {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+
+            margin-top: 24px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            font-size: 15px;
+            font-weight: 500;
+
+            color: var(--text-secondary);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-link:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-link svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        /* ==================================================
+           Common Section Styles
+           ================================================== */
 
         section {
-            margin-top: 38px;
+            margin-top: 48px;
+            scroll-margin-top: 30px;
         }
 
-        h2 {
-            color: #15385c;
-            font-size: 23px;
+        .section-title {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+            margin: 0 0 22px;
+
+            font-size: 25px;
+            font-weight: 650;
+            letter-spacing: -0.5px;
+            line-height: 1.4;
+
+            color: #252330;
+        }
+
+        .section-title::before {
+            content: "";
+
+            display: block;
+            width: 4px;
+            height: 23px;
+
+            background-color: var(--primary);
+            border-radius: 2px;
+
+            flex-shrink: 0;
+        }
+
+        /* ==================================================
+           About Me
+           ================================================== */
+
+        .about-content {
+            color: var(--text);
+        }
+
+        .about-content a {
+            font-weight: 500;
+        }
+
+        .about-content p {
+            margin-bottom: 17px;
+        }
+
+        .highlight {
             font-weight: 600;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 7px;
-            margin-bottom: 14px;
+            color: var(--primary);
         }
 
-        p, li {
+        /* ==================================================
+           Research Interests
+           ================================================== */
+
+        .research-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .research-list li {
+            position: relative;
+
+            padding-left: 23px;
+            margin-bottom: 12px;
+
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .research-list li::before {
+            content: "";
+
+            position: absolute;
+            top: 13px;
+            left: 3px;
+
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+            background-color: var(--primary);
+        }
+
+        /* ==================================================
+           Education
+           ================================================== */
+
+        .education-list {
+            margin-top: 26px;
+        }
+
+        .education-item {
+            position: relative;
+            padding-left: 30px;
+            padding-bottom: 34px;
+        }
+
+        .education-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .education-item:not(:last-child)::before {
+            content: "";
+
+            position: absolute;
+            left: 6px;
+            top: 14px;
+            bottom: -12px;
+
+            width: 1px;
+            background-color: #d9d3df;
+        }
+
+        .education-marker {
+            position: absolute;
+
+            width: 13px;
+            height: 13px;
+
+            left: 0;
+            top: 9px;
+
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+
+            background-color: var(--primary);
+        }
+
+        .education-marker.upcoming {
+            background-color: #ffffff;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 20px;
+        }
+
+        .education-school {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .education-date {
+            font-size: 14px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .education-degree {
+            margin-top: 4px;
             font-size: 16px;
+            color: var(--text-secondary);
         }
 
-        ul {
-            padding-left: 22px;
+        .education-detail {
+            margin-top: 2px;
+            font-size: 15px;
+            color: var(--text-muted);
         }
 
-        .education {
-            margin-bottom: 20px;
+        .upcoming-label {
+            display: inline-block;
+
+            margin-left: 8px;
+            padding: 2px 9px;
+
+            background-color: var(--primary-light);
+            color: var(--primary);
+
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.6;
+
+            border-radius: 5px;
+            vertical-align: middle;
         }
 
-        .date {
-            color: #64748b;
+        /* ==================================================
+           Publications (for future use)
+           ================================================== */
+
+        .publication {
+            margin-bottom: 24px;
+        }
+
+        .publication-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .publication-authors {
+            margin-top: 5px;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .publication-venue {
+            margin-top: 4px;
+            font-size: 15px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .publication-links {
+            display: flex;
+            gap: 15px;
+
+            margin-top: 5px;
             font-size: 14px;
         }
+
+        /* ==================================================
+           Footer
+           ================================================== */
 
         footer {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 72px;
+            padding: 24px 0 36px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--text-muted);
             font-size: 14px;
-            color: #64748b;
         }
 
-        @media (max-width: 600px) {
-            .container {
-                margin: 35px auto;
-                padding: 0 20px;
+        footer a {
+            color: var(--text-muted);
+        }
+
+        footer a:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ==================================================
+           Responsive Design
+           ================================================== */
+
+        @media (max-width: 700px) {
+
+            body {
+                font-size: 16px;
             }
 
-            h1 {
-                font-size: 28px;
+            .container {
+                padding: 0 24px;
+            }
+
+            .nav-content {
+                min-height: 62px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .nav-brand {
+                font-size: 18px;
+            }
+
+            .profile {
+                padding: 44px 0 36px;
+            }
+
+            .profile-name {
+                gap: 12px;
+            }
+
+            .english-name {
+                font-size: 39px;
             }
 
             .chinese-name {
-                font-size: 20px;
+                font-size: 23px;
+            }
+
+            .position {
+                font-size: 17px;
+            }
+
+            .affiliation {
+                font-size: 16px;
+            }
+
+            .contact {
+                gap: 12px 20px;
+                margin-top: 20px;
+            }
+
+            .contact-link {
+                font-size: 14px;
+            }
+
+            section {
+                margin-top: 38px;
+            }
+
+            .section-title {
+                font-size: 23px;
+                margin-bottom: 18px;
+            }
+
+            .research-list li {
+                font-size: 16px;
+            }
+
+            .education-header {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .education-school {
+                font-size: 17px;
+            }
+
+            .education-degree {
+                font-size: 15px;
+            }
+
+            .education-detail {
+                font-size: 14px;
+            }
+
+            footer {
+                margin-top: 50px;
             }
         }
+
+        @media (max-width: 440px) {
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-content {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 12px 0;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .english-name {
+                font-size: 35px;
+            }
+
+            .chinese-name {
+                font-size: 21px;
+            }
+
+            .contact {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            a {
+                transition: none;
+            }
+        }
+
     </style>
+
 </head>
 
-<body>
+<body id="top">
 
-<div class="container">
+    <!-- ==================================================
+         Navigation Bar
+         ================================================== -->
 
-    <!-- Personal Information -->
-    <header>
+    <nav class="navbar" aria-label="Main navigation">
 
-        <h1>
-            Xiaoming Zhang
-            <span class="chinese-name">（张晓明）</span>
-        </h1>
+        <div class="container nav-content">
 
-        <div class="position">
-            Master's Student
-        </div>
-
-        <div class="position">
-            School of Computer Science
-        </div>
-
-        <div class="position">
-            Example University
-        </div>
-
-        <div class="contact">
-            <strong>Email:</strong>
-            <a href="mailto:xiaoming@example.edu.cn">
-                xiaoming@example.edu.cn
+            <a href="#top" class="nav-brand">
+                Tieshi Liao
             </a>
 
-            <br>
+            <div class="nav-links">
 
-            <strong>GitHub:</strong>
-            <a href="https://github.com/yourusername">
-                github.com/yourusername
+                <a href="#about">About</a>
+
+                <a href="#research">Research</a>
+
+                <a href="#education">Education</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- ==============================================
+             Personal Information
+             ============================================== -->
+
+        <header class="profile">
+
+            <h1 class="profile-name">
+
+                <span class="english-name">
+                    Tieshi Liao
+                </span>
+
+                <span class="chinese-name" lang="zh-CN">
+                    廖铁石
+                </span>
+
+            </h1>
+
+            <div class="position">
+                Senior Undergraduate Student
+            </div>
+
+            <div class="affiliation">
+
+                <a href="https://ai.nju.edu.cn/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    School of Artificial Intelligence
+
+                </a>
+
+                <br>
+
+                <a href="https://www.nju.edu.cn/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Nanjing University
+
+                </a>
+
+            </div>
+
+            <!-- Contact Information -->
+
+            <div class="contact">
+
+                <!-- Email -->
+
+                <a class="contact-link"
+                   href="mailto:231300076@smail.nju.edu.cn">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="3" y="5"
+                              width="18" height="14"
+                              rx="2"/>
+
+                        <path d="M3 7l9 6 9-6"/>
+
+                    </svg>
+
+                    <span>231300076@smail.nju.edu.cn</span>
+
+                </a>
+
+                <!-- GitHub -->
+
+                <a class="contact-link"
+                   href="https://github.com/TIEDANlts"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true">
+
+                        <path d="M12 .7a11.5 11.5 0 0 0-3.64
+                        22.41c.58.11.79-.25.79-.56v-2.21
+                        c-3.22.7-3.9-1.37-3.9-1.37
+                        -.53-1.34-1.29-1.7-1.29-1.7
+                        -1.05-.72.08-.71.08-.71
+                        1.16.08 1.77 1.19 1.77 1.19
+                        1.03 1.76 2.7 1.25 3.36.96
+                        .1-.75.4-1.25.73-1.54
+                        -2.57-.29-5.27-1.28-5.27-5.7
+                        0-1.26.45-2.29 1.19-3.1
+                        -.12-.29-.52-1.47.11-3.06
+                        0 0 .97-.31 3.16 1.18
+                        a10.98 10.98 0 0 1 5.76 0
+                        c2.2-1.49 3.16-1.18 3.16-1.18
+                        .63 1.59.23 2.77.11 3.06
+                        .74.81 1.19 1.84 1.19 3.1
+                        0 4.43-2.7 5.4-5.28 5.69
+                        .42.36.79 1.06.79 2.14v3.25
+                        c0 .31.21.68.8.56
+                        A11.5 11.5 0 0 0 12 .7z"/>
+
+                    </svg>
+
+                    <span>GitHub</span>
+
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- ==============================================
+             About Me
+             ============================================== -->
+
+        <section id="about">
+
+            <h2 class="section-title">
+                About Me
+            </h2>
+
+            <div class="about-content">
+
+                <p>
+
+                    I am a senior undergraduate student
+                    majoring in Artificial Intelligence at the
+
+                    <a href="https://ai.nju.edu.cn/"
+                       target="_blank"
+                       rel="noopener noreferrer">School of
+                    Artificial Intelligence</a>,
+
+                    <a href="https://www.nju.edu.cn/"
+                       target="_blank"
+                       rel="noopener noreferrer">Nanjing
+                    University</a>.
+
+                    I plan to join the
+
+                    <a href="https://www.lamda.nju.edu.cn/"
+                       target="_blank"
+                       rel="noopener noreferrer">LAMDA Group</a>
+
+                    at Nanjing University in September 2027
+                    to pursue my master's degree.
+
+                </p>
+
+                <p>
+
+                    My research interests lie in
+                    large language models (LLMs),
+                    with a particular focus on
+
+                    <span class="highlight">post-training</span>
+
+                    and
+
+                    <span class="highlight">continual learning</span>.
+
+                    I am interested in developing methods that
+                    enable LLMs to acquire new knowledge and
+                    capabilities while retaining previously
+                    learned ones.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================================
+             Research Interests
+             ============================================== -->
+
+        <section id="research">
+
+            <h2 class="section-title">
+                Research Interests
+            </h2>
+
+            <ul class="research-list">
+
+                <li>
+                    Post-Training of Large Language Models
+                </li>
+
+                <li>
+                    Continual Learning for Large Language Models
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- ==============================================
+             Education
+             ============================================== -->
+
+        <section id="education">
+
+            <h2 class="section-title">
+                Education
+            </h2>
+
+            <div class="education-list">
+
+                <!-- Future Master's Program -->
+
+                <div class="education-item">
+
+                    <div class="education-marker upcoming"
+                         aria-hidden="true">
+                    </div>
+
+                    <div class="education-header">
+
+                        <div class="education-school">
+
+                            Nanjing University
+
+                            <span class="upcoming-label">
+                                Planned
+                            </span>
+
+                        </div>
+
+                        <div class="education-date">
+                            Expected Sep. 2027
+                        </div>
+
+                    </div>
+
+                    <div class="education-degree">
+
+                        Master's Program,
+
+                        <a href="https://www.lamda.nju.edu.cn/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LAMDA Group
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Undergraduate Program -->
+
+                <div class="education-item">
+
+                    <div class="education-marker"
+                         aria-hidden="true">
+                    </div>
+
+                    <div class="education-header">
+
+                        <div class="education-school">
+                            Nanjing University
+                        </div>
+
+                        <div class="education-date">
+                            Sep. 2023 – Present
+                        </div>
+
+                    </div>
+
+                    <div class="education-degree">
+                        Bachelor's Program in Artificial Intelligence
+                    </div>
+
+                    <div class="education-detail">
+                        School of Artificial Intelligence
+                    </div>
+
+                    <div class="education-detail">
+                        Expected Graduation: Jun. 2027
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================================
+             Publications
+
+             Uncomment this section when you have
+             publicly available publications.
+             ============================================== -->
+
+        <!--
+
+        <section id="publications">
+
+            <h2 class="section-title">
+                Publications
+            </h2>
+
+            <div class="publication">
+
+                <div class="publication-title">
+                    Your Paper Title
+                </div>
+
+                <div class="publication-authors">
+                    <strong>Tieshi Liao</strong>,
+                    Other Authors
+                </div>
+
+                <div class="publication-venue">
+                    Conference Name, Year
+                </div>
+
+                <div class="publication-links">
+
+                    <a href="#">[Paper]</a>
+
+                    <a href="#">[Code]</a>
+
+                    <a href="#">[Project]</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        -->
+
+        <!-- ==============================================
+             Footer
+             ============================================== -->
+
+        <footer>
+
+            <span>
+                &copy; Tieshi Liao
+            </span>
+
+            <a href="#top">
+                Back to top &uarr;
             </a>
-        </div>
 
-    </header>
+        </footer>
 
-    <!-- About Me -->
-    <section>
-
-        <h2>About Me</h2>
-
-        <p>
-            I am a master's student in the School of
-            Computer Science at Example University.
-            My research interests include artificial
-            intelligence, machine learning, and
-            multimodal learning.
-        </p>
-
-    </section>
-
-    <!-- Research Interests -->
-    <section>
-
-        <h2>Research Interests</h2>
-
-        <ul>
-            <li>Artificial Intelligence</li>
-            <li>Machine Learning</li>
-            <li>Multimodal Learning</li>
-            <li>Large Language Models</li>
-        </ul>
-
-    </section>
-
-    <!-- Education -->
-    <section>
-
-        <h2>Education</h2>
-
-        <div class="education">
-
-            <strong>Example University</strong>
-
-            <br>
-
-            M.S. in Computer Science
-
-            <br>
-
-            <span class="date">
-                2025 – Present
-            </span>
-
-        </div>
-
-        <div class="education">
-
-            <strong>Example University</strong>
-
-            <br>
-
-            B.S. in Computer Science
-
-            <br>
-
-            <span class="date">
-                2021 – 2025
-            </span>
-
-        </div>
-
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        &copy; Xiaoming Zhang
-    </footer>
-
-</div>
+    </main>
 
 </body>
+
 </html>
